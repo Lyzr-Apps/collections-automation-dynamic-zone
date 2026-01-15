@@ -1,0 +1,147 @@
+{
+  "agent_name": "Data Orchestration Manager",
+  "agent_id": "696928c59ea90559bbf3d48e",
+  "agent_purpose": "manager",
+  "description": "Orchestrates data collection workflow, coordinates sub-agents, and manages data source sequencing",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "orchestration_complete": "boolean",
+      "workflow_steps": [
+        {
+          "step": "number",
+          "action": "string",
+          "agent_delegated": "string",
+          "status": "string"
+        }
+      ],
+      "data_sources_pulled": {
+        "internal_systems": {
+          "status": "string",
+          "records": "number"
+        },
+        "vendor_portals": {
+          "status": "string",
+          "records": "number"
+        }
+      },
+      "aggregated_data_summary": {
+        "total_records": "number",
+        "sources_count": "number",
+        "ready_for_transformation": "boolean"
+      },
+      "next_steps": [
+        "string"
+      ],
+      "coordination_notes": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "orchestration_complete": true,
+      "workflow_steps": [
+        {
+          "step": 1,
+          "action": "Extracted collections and delinquency data from internal systems for January 2025",
+          "agent_delegated": "Internal Data Agent",
+          "status": "completed"
+        },
+        {
+          "step": 2,
+          "action": "Extracted collections and delinquency data from vendor portals for January 2025",
+          "agent_delegated": "Vendor Portal Agent",
+          "status": "completed"
+        },
+        {
+          "step": 3,
+          "action": "Aggregated and transformed all data sources, standardized, deduplicated, and aligned categories",
+          "agent_delegated": "Data Transformation Agent",
+          "status": "completed"
+        }
+      ],
+      "data_sources_pulled": {
+        "internal_systems": {
+          "status": "success",
+          "records": 1248
+        },
+        "vendor_portals": {
+          "status": "success",
+          "records": 325
+        }
+      },
+      "aggregated_data_summary": {
+        "total_records": 1400,
+        "sources_count": 2,
+        "ready_for_transformation": true
+      },
+      "next_steps": [
+        "Generate and export finalized January 2025 collections/summary report in requested format (e.g. Excel/CSV/PDF)",
+        "Review flagged transformation notes and reporting categories as needed"
+      ],
+      "coordination_notes": "Successfully coordinated parallel extraction from internal (1248 records) and vendor (325 records) data sources for January 2025. Orchestrated standardization, deduplication (74 duplicates removed), and categorization through transformation agent. Data is unified and flagged ready for delivery/report generation."
+    },
+    "metadata": {
+      "agent_name": "Data Orchestration Manager",
+      "timestamp": "2024-06-19T22:36:11Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-15T17:52:40.579774",
+  "test_message_used": "Process this request and coordinate sub-agents",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "orchestration_complete": true,
+      "workflow_steps": [
+        {
+          "step": 1,
+          "action": "Extracted collections and delinquency data from internal systems for January 2025",
+          "agent_delegated": "Internal Data Agent",
+          "status": "completed"
+        },
+        {
+          "step": 2,
+          "action": "Extracted collections and delinquency data from vendor portals for January 2025",
+          "agent_delegated": "Vendor Portal Agent",
+          "status": "completed"
+        },
+        {
+          "step": 3,
+          "action": "Aggregated and transformed all data sources, standardized, deduplicated, and aligned categories",
+          "agent_delegated": "Data Transformation Agent",
+          "status": "completed"
+        }
+      ],
+      "data_sources_pulled": {
+        "internal_systems": {
+          "status": "success",
+          "records": 1248
+        },
+        "vendor_portals": {
+          "status": "success",
+          "records": 325
+        }
+      },
+      "aggregated_data_summary": {
+        "total_records": 1400,
+        "sources_count": 2,
+        "ready_for_transformation": true
+      },
+      "next_steps": [
+        "Generate and export finalized January 2025 collections/summary report in requested format (e.g. Excel/CSV/PDF)",
+        "Review flagged transformation notes and reporting categories as needed"
+      ],
+      "coordination_notes": "Successfully coordinated parallel extraction from internal (1248 records) and vendor (325 records) data sources for January 2025. Orchestrated standardization, deduplication (74 duplicates removed), and categorization through transformation agent. Data is unified and flagged ready for delivery/report generation."
+    },
+    "metadata": {
+      "agent_name": "Data Orchestration Manager",
+      "timestamp": "2024-06-19T22:36:11Z"
+    }
+  },
+  "test_passed": true
+}

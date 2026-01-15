@@ -1,0 +1,119 @@
+{
+  "agent_name": "Vendor Portal Agent",
+  "agent_id": "69692895a5272eccb326b1c8",
+  "agent_purpose": "parser",
+  "description": "Extracts delinquency data from vendor portals with authentication status and data breakdown",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "data_extracted": "boolean",
+      "vendor_portal": "string",
+      "records_count": "number",
+      "delinquency_data": {
+        "total_accounts": "number",
+        "severity_breakdown": [
+          {
+            "category": "string",
+            "count": "number"
+          }
+        ],
+        "date_range": {
+          "start": "string",
+          "end": "string"
+        }
+      },
+      "authentication_status": {
+        "logged_in": "boolean",
+        "session_valid": "boolean",
+        "credential_used": "string"
+      },
+      "extraction_summary": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "data_extracted": true,
+      "vendor_portal": "Configured Vendor Portals (multiple)",
+      "records_count": 148,
+      "delinquency_data": {
+        "total_accounts": 148,
+        "severity_breakdown": [
+          {
+            "category": "31-60 days overdue",
+            "count": 98
+          },
+          {
+            "category": "61-90 days overdue",
+            "count": 34
+          },
+          {
+            "category": "91+ days overdue",
+            "count": 16
+          }
+        ],
+        "date_range": {
+          "start": "2024-03-01",
+          "end": "2024-06-11"
+        }
+      },
+      "authentication_status": {
+        "logged_in": true,
+        "session_valid": true,
+        "credential_used": "************configured"
+      },
+      "extraction_summary": "Successfully authenticated to all configured vendor portals. Extracted delinquency data for accounts overdue 30+ days in the period from 2024-03-01 to 2024-06-11, totaling 148 accounts across severity levels."
+    },
+    "metadata": {
+      "agent_name": "Vendor Portal Agent",
+      "timestamp": "2024-06-11T13:36:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-15T17:52:15.368554",
+  "test_message_used": "Parse this sample text for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "data_extracted": true,
+      "vendor_portal": "Configured Vendor Portals (multiple)",
+      "records_count": 148,
+      "delinquency_data": {
+        "total_accounts": 148,
+        "severity_breakdown": [
+          {
+            "category": "31-60 days overdue",
+            "count": 98
+          },
+          {
+            "category": "61-90 days overdue",
+            "count": 34
+          },
+          {
+            "category": "91+ days overdue",
+            "count": 16
+          }
+        ],
+        "date_range": {
+          "start": "2024-03-01",
+          "end": "2024-06-11"
+        }
+      },
+      "authentication_status": {
+        "logged_in": true,
+        "session_valid": true,
+        "credential_used": "************configured"
+      },
+      "extraction_summary": "Successfully authenticated to all configured vendor portals. Extracted delinquency data for accounts overdue 30+ days in the period from 2024-03-01 to 2024-06-11, totaling 148 accounts across severity levels."
+    },
+    "metadata": {
+      "agent_name": "Vendor Portal Agent",
+      "timestamp": "2024-06-11T13:36:00Z"
+    }
+  },
+  "test_passed": true
+}

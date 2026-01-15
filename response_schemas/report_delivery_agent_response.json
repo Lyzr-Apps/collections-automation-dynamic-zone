@@ -1,0 +1,58 @@
+{
+  "agent_name": "Report Delivery Agent",
+  "agent_id": "696928f6a5272eccb326b230",
+  "agent_purpose": "custom",
+  "description": "Returns delivery status with email details and Gmail message ID",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "delivery_complete": "boolean",
+      "recipient": "string",
+      "email_sent": "boolean",
+      "message_id": "string",
+      "subject": "string",
+      "attachment_name": "string",
+      "error_message": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "delivery_complete": false,
+      "recipient": "",
+      "email_sent": false,
+      "message_id": "",
+      "subject": "",
+      "attachment_name": "",
+      "error_message": "No report data provided"
+    },
+    "metadata": {
+      "agent_name": "Report Delivery Agent",
+      "timestamp": "2024-06-17T17:41:34Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-15T17:54:25.110762",
+  "test_message_used": "Provide a sample response",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "delivery_complete": false,
+      "recipient": "",
+      "email_sent": false,
+      "message_id": "",
+      "subject": "",
+      "attachment_name": "",
+      "error_message": "No report data provided"
+    },
+    "metadata": {
+      "agent_name": "Report Delivery Agent",
+      "timestamp": "2024-06-17T17:41:34Z"
+    }
+  },
+  "test_passed": true
+}

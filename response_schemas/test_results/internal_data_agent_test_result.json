@@ -1,0 +1,33 @@
+{
+  "agent_name": "Internal Data Agent",
+  "agent_id": "6969287ea5272eccb326b1c1",
+  "test_message": "Extract collections data from the banking core report builder for the date range 2025-01-01 to 2025-01-15",
+  "expected_purpose": "data_extraction",
+  "timestamp": "2026-01-15T17:52:11.265020",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "data_extracted": true,
+      "source": "Internal Banking Core System",
+      "records_count": 245,
+      "excel_file_metadata": {
+        "filename": "collections_data_2025-01-01_to_2025-01-15.xlsx",
+        "size_bytes": 58372,
+        "sheet_count": 1
+      },
+      "extraction_details": {
+        "query_executed": "SELECT * FROM collections WHERE collection_date BETWEEN '2025-01-01' AND '2025-01-15'",
+        "execution_time_ms": 1632,
+        "connection_status": "connected"
+      },
+      "raw_data_summary": "Extracted 245 collections records between 2025-01-01 and 2025-01-15. Data includes customer IDs, collection amounts, collection types, and payment statuses."
+    },
+    "metadata": {
+      "agent_name": "Internal Data Agent",
+      "timestamp": "2024-06-27T22:09:56Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"data_extracted\": true,\n    \"source\": \"Internal Banking Core System\",\n    \"records_count\": 245,\n    \"excel_file_metadata\": {\n      \"filename\": \"collections_data_2025-01-01_to_2025-01-15.xlsx\",\n      \"size_bytes\": 58372,\n      \"sheet_count\": 1\n    },\n    \"extraction_details\": {\n      \"query_executed\": \"SELECT * FROM collections WHERE collection_date BETWEEN '2025-01-01' AND '2025-01-15'\",\n      \"execution_time_ms\": 1632,\n      \"connection_status\": \"connected\"\n    },\n    \"raw_data_summary\": \"Extracted 245 collections records between 2025-01-01 and 2025-01-15. Data includes customer IDs, collection amounts, collection types, and payment statuses.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Internal Data Agent\",\n    \"timestamp\": \"2024-06-27T22:09:56Z\"\n  }\n}"
+}

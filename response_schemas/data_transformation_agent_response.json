@@ -1,0 +1,127 @@
+{
+  "agent_name": "Data Transformation Agent",
+  "agent_id": "696928aaa5272eccb326b1cc",
+  "agent_purpose": "analyzer",
+  "description": "Processes and transforms data with cleaning, calculations, merging, filtering, and categorization operations",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "transformation_complete": "boolean",
+      "datasets_processed": "number",
+      "operations_performed": {
+        "cleaning": {
+          "duplicates_removed": "number",
+          "nulls_handled": "number"
+        },
+        "calculations": [
+          "any"
+        ],
+        "merging": {
+          "sources_merged": "number",
+          "records_matched": "number"
+        },
+        "filtering": {
+          "records_filtered": "number",
+          "filters_applied": [
+            "any"
+          ]
+        },
+        "categorization": {
+          "tags_applied": "number",
+          "categories": [
+            "any"
+          ]
+        }
+      },
+      "output_summary": {
+        "total_records": "number",
+        "columns": "number",
+        "format": "string",
+        "ready_for_delivery": "boolean"
+      },
+      "transformation_notes": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "transformation_complete": true,
+      "datasets_processed": 1,
+      "operations_performed": {
+        "cleaning": {
+          "duplicates_removed": 0,
+          "nulls_handled": 0
+        },
+        "calculations": [],
+        "merging": {
+          "sources_merged": 1,
+          "records_matched": 0
+        },
+        "filtering": {
+          "records_filtered": 0,
+          "filters_applied": []
+        },
+        "categorization": {
+          "tags_applied": 0,
+          "categories": []
+        }
+      },
+      "output_summary": {
+        "total_records": 2,
+        "columns": 2,
+        "format": "JSON",
+        "ready_for_delivery": true
+      },
+      "transformation_notes": "Merged input datasets into a single JSON structure without the need for cleaning, filtering, or categorization. No calculations were applied."
+    },
+    "metadata": {
+      "agent_name": "Data Transformation Agent",
+      "timestamp": "2024-06-09T21:44:54Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-15T17:52:17.695178",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "transformation_complete": true,
+      "datasets_processed": 1,
+      "operations_performed": {
+        "cleaning": {
+          "duplicates_removed": 0,
+          "nulls_handled": 0
+        },
+        "calculations": [],
+        "merging": {
+          "sources_merged": 1,
+          "records_matched": 0
+        },
+        "filtering": {
+          "records_filtered": 0,
+          "filters_applied": []
+        },
+        "categorization": {
+          "tags_applied": 0,
+          "categories": []
+        }
+      },
+      "output_summary": {
+        "total_records": 2,
+        "columns": 2,
+        "format": "JSON",
+        "ready_for_delivery": true
+      },
+      "transformation_notes": "Merged input datasets into a single JSON structure without the need for cleaning, filtering, or categorization. No calculations were applied."
+    },
+    "metadata": {
+      "agent_name": "Data Transformation Agent",
+      "timestamp": "2024-06-09T21:44:54Z"
+    }
+  },
+  "test_passed": true
+}

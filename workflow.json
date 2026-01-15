@@ -1,0 +1,126 @@
+{
+  "workflow_name": "Collections Data Aggregation & Reporting Automation",
+  "created_at": "2026-01-15",
+  "nodes": [
+    {
+      "id": "user_input",
+      "type": "Input",
+      "label": "Generate Report Request",
+      "nodeCategory": "input",
+      "position": {"x": 100, "y": 200}
+    },
+    {
+      "id": "data_orchestration_manager",
+      "type": "Agent",
+      "label": "Data Orchestration Manager",
+      "nodeCategory": "agent",
+      "agent_id": "696928c59ea90559bbf3d48e",
+      "position": {"x": 400, "y": 200}
+    },
+    {
+      "id": "internal_data_agent",
+      "type": "Agent",
+      "label": "Internal Data Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6969287ea5272eccb326b1c1",
+      "position": {"x": 700, "y": 100}
+    },
+    {
+      "id": "vendor_portal_agent",
+      "type": "Agent",
+      "label": "Vendor Portal Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69692895a5272eccb326b1c8",
+      "position": {"x": 700, "y": 200}
+    },
+    {
+      "id": "data_transformation_agent",
+      "type": "Agent",
+      "label": "Data Transformation Agent",
+      "nodeCategory": "agent",
+      "agent_id": "696928aaa5272eccb326b1cc",
+      "position": {"x": 700, "y": 300}
+    },
+    {
+      "id": "report_delivery_agent",
+      "type": "Agent",
+      "label": "Report Delivery Agent",
+      "nodeCategory": "agent",
+      "agent_id": "696928f6a5272eccb326b230",
+      "position": {"x": 1000, "y": 200}
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Report Delivered",
+      "nodeCategory": "end",
+      "position": {"x": 1300, "y": 200}
+    }
+  ],
+  "edges": [
+    {"source": "user_input", "target": "data_orchestration_manager"},
+    {"source": "data_orchestration_manager", "target": "internal_data_agent"},
+    {"source": "data_orchestration_manager", "target": "vendor_portal_agent"},
+    {"source": "data_orchestration_manager", "target": "data_transformation_agent"},
+    {"source": "data_orchestration_manager", "target": "report_delivery_agent"},
+    {"source": "report_delivery_agent", "target": "output_node"}
+  ],
+  "agents": [
+    {
+      "agent_id": "6969287ea5272eccb326b1c1",
+      "name": "Internal Data Agent",
+      "type": "Sub-Agent",
+      "description": "Connects to internal report builder systems, executes configured queries, and extracts Excel outputs from banking core systems",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "agent_id": "69692895a5272eccb326b1c8",
+      "name": "Vendor Portal Agent",
+      "type": "Sub-Agent",
+      "description": "Authenticates to configured vendor portals using stored credentials, navigates to delinquency data sections, and extracts relevant datasets",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "agent_id": "696928aaa5272eccb326b1cc",
+      "name": "Data Transformation Agent",
+      "type": "Sub-Agent",
+      "description": "Performs data cleaning, applies calculations/formulas, matches and merges datasets, filters/sorts records, applies categorization tags, and formats for presentation",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1
+    },
+    {
+      "agent_id": "696928c59ea90559bbf3d48e",
+      "name": "Data Orchestration Manager",
+      "type": "Manager",
+      "description": "Coordinates data extraction from all configured sources, manages sequencing of pulls, and aggregates raw data for transformation processing",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "6969287ea5272eccb326b1c1",
+        "69692895a5272eccb326b1c8",
+        "696928aaa5272eccb326b1cc"
+      ]
+    },
+    {
+      "agent_id": "696928f6a5272eccb326b230",
+      "name": "Report Delivery Agent",
+      "type": "Independent",
+      "description": "Compiles final aggregated data into formatted Excel spreadsheet and sends via email to configured recipients (RSA CFO)",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["gmail"]
+    }
+  ]
+}

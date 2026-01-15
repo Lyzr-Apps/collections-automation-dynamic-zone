@@ -1,0 +1,51 @@
+{
+  "workflow_created": true,
+  "agents": [
+    {
+      "agent_id": "6969287ea5272eccb326b1c1",
+      "name": "Internal Data Agent",
+      "type": "Sub-Agent",
+      "status": "created",
+      "schema_saved": true
+    },
+    {
+      "agent_id": "69692895a5272eccb326b1c8",
+      "name": "Vendor Portal Agent",
+      "type": "Sub-Agent",
+      "status": "created",
+      "schema_saved": true
+    },
+    {
+      "agent_id": "696928aaa5272eccb326b1cc",
+      "name": "Data Transformation Agent",
+      "type": "Sub-Agent",
+      "status": "created",
+      "schema_saved": true
+    },
+    {
+      "agent_id": "696928c59ea90559bbf3d48e",
+      "name": "Data Orchestration Manager",
+      "type": "Manager",
+      "status": "created",
+      "schema_saved": true,
+      "managed_agents": [
+        "6969287ea5272eccb326b1c1",
+        "69692895a5272eccb326b1c8",
+        "696928aaa5272eccb326b1cc"
+      ]
+    },
+    {
+      "agent_id": "696928f6a5272eccb326b230",
+      "name": "Report Delivery Agent",
+      "type": "Independent",
+      "status": "created",
+      "schema_saved": true,
+      "tools": ["gmail"]
+    }
+  ],
+  "total_agents": 5,
+  "manager_agents": 1,
+  "sub_agents": 3,
+  "independent_agents": 1,
+  "workflow_name": "Collections Data Aggregation & Reporting Automation"
+}

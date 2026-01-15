@@ -1,0 +1,47 @@
+{
+  "agent_name": "Data Transformation Agent",
+  "agent_id": "696928aaa5272eccb326b1cc",
+  "test_message": "Transform and merge the following datasets: [{'account': 'ACC001', 'balance': 5000}, {'account': 'ACC002', 'balance': 3500}]",
+  "expected_purpose": "data_transformation",
+  "timestamp": "2026-01-15T17:52:17.694687",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "transformation_complete": true,
+      "datasets_processed": 1,
+      "operations_performed": {
+        "cleaning": {
+          "duplicates_removed": 0,
+          "nulls_handled": 0
+        },
+        "calculations": [],
+        "merging": {
+          "sources_merged": 1,
+          "records_matched": 0
+        },
+        "filtering": {
+          "records_filtered": 0,
+          "filters_applied": []
+        },
+        "categorization": {
+          "tags_applied": 0,
+          "categories": []
+        }
+      },
+      "output_summary": {
+        "total_records": 2,
+        "columns": 2,
+        "format": "JSON",
+        "ready_for_delivery": true
+      },
+      "transformation_notes": "Merged input datasets into a single JSON structure without the need for cleaning, filtering, or categorization. No calculations were applied."
+    },
+    "metadata": {
+      "agent_name": "Data Transformation Agent",
+      "timestamp": "2024-06-09T21:44:54Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"transformation_complete\": true,\n    \"datasets_processed\": 1,\n    \"operations_performed\": {\n      \"cleaning\": {\"duplicates_removed\": 0, \"nulls_handled\": 0},\n      \"calculations\": [],\n      \"merging\": {\"sources_merged\": 1, \"records_matched\": 0},\n      \"filtering\": {\"records_filtered\": 0, \"filters_applied\": []},\n      \"categorization\": {\"tags_applied\": 0, \"categories\": []}\n    },\n    \"output_summary\": {\n      \"total_records\": 2,\n      \"columns\": 2,\n      \"format\": \"JSON\",\n      \"ready_for_delivery\": true\n    },\n    \"transformation_notes\": \"Merged input datasets into a single JSON structure without the need for cleaning, filtering, or categorization. No calculations were applied.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Data Transformation Agent\",\n    \"timestamp\": \"2024-06-09T21:44:54Z\"\n  }\n}"
+}

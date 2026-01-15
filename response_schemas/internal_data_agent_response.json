@@ -1,0 +1,79 @@
+{
+  "agent_name": "Internal Data Agent",
+  "agent_id": "6969287ea5272eccb326b1c1",
+  "agent_purpose": "parser",
+  "description": "Extracts data from internal banking systems and returns Excel file metadata and extraction details",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "data_extracted": "boolean",
+      "source": "string",
+      "records_count": "number",
+      "excel_file_metadata": {
+        "filename": "string",
+        "size_bytes": "number",
+        "sheet_count": "number"
+      },
+      "extraction_details": {
+        "query_executed": "string",
+        "execution_time_ms": "number",
+        "connection_status": "string"
+      },
+      "raw_data_summary": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "data_extracted": true,
+      "source": "Internal Banking Core System",
+      "records_count": 245,
+      "excel_file_metadata": {
+        "filename": "collections_data_2025-01-01_to_2025-01-15.xlsx",
+        "size_bytes": 58372,
+        "sheet_count": 1
+      },
+      "extraction_details": {
+        "query_executed": "SELECT * FROM collections WHERE collection_date BETWEEN '2025-01-01' AND '2025-01-15'",
+        "execution_time_ms": 1632,
+        "connection_status": "connected"
+      },
+      "raw_data_summary": "Extracted 245 collections records between 2025-01-01 and 2025-01-15. Data includes customer IDs, collection amounts, collection types, and payment statuses."
+    },
+    "metadata": {
+      "agent_name": "Internal Data Agent",
+      "timestamp": "2024-06-27T22:09:56Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-15T17:52:11.265994",
+  "test_message_used": "Parse this sample text for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "data_extracted": true,
+      "source": "Internal Banking Core System",
+      "records_count": 245,
+      "excel_file_metadata": {
+        "filename": "collections_data_2025-01-01_to_2025-01-15.xlsx",
+        "size_bytes": 58372,
+        "sheet_count": 1
+      },
+      "extraction_details": {
+        "query_executed": "SELECT * FROM collections WHERE collection_date BETWEEN '2025-01-01' AND '2025-01-15'",
+        "execution_time_ms": 1632,
+        "connection_status": "connected"
+      },
+      "raw_data_summary": "Extracted 245 collections records between 2025-01-01 and 2025-01-15. Data includes customer IDs, collection amounts, collection types, and payment statuses."
+    },
+    "metadata": {
+      "agent_name": "Internal Data Agent",
+      "timestamp": "2024-06-27T22:09:56Z"
+    }
+  },
+  "test_passed": true
+}

@@ -1,0 +1,26 @@
+{
+  "agent_name": "Report Delivery Agent",
+  "agent_id": "696928f6a5272eccb326b230",
+  "test_message": "Send the compiled collections report to the RSA CFO at cfo@rsa.com for January 2025",
+  "expected_purpose": "assistant",
+  "timestamp": "2026-01-15T17:54:25.109871",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "error",
+    "result": {
+      "delivery_complete": false,
+      "recipient": "",
+      "email_sent": false,
+      "message_id": "",
+      "subject": "",
+      "attachment_name": "",
+      "error_message": "No report data provided"
+    },
+    "metadata": {
+      "agent_name": "Report Delivery Agent",
+      "timestamp": "2024-06-17T17:41:34Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"error\",\n  \"result\": {\n    \"delivery_complete\": false,\n    \"recipient\": \"\",\n    \"email_sent\": false,\n    \"message_id\": \"\",\n    \"subject\": \"\",\n    \"attachment_name\": \"\",\n    \"error_message\": \"No report data provided\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Report Delivery Agent\",\n    \"timestamp\": \"2024-06-17T17:41:34Z\"\n  }\n}"
+}
